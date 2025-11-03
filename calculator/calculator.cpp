@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <algorithm>
 #include <cmath>
 
 
@@ -19,11 +20,9 @@ bool StringToNumber(std::string& str, Number& result) {
         return true;
     }
     catch (const std::invalid_argument& e) {
-        // std::cerr << "Error: cant recognize value in \"" << str << "\"" << std::endl;
         std::cerr << "Error: Numeric operand expected" << std::endl;
     }
     catch (const std::out_of_range& e) {
-        //std::cerr << "Error: Value out of rane in \"" << str << "\"" << std::endl;
         std::cerr << "Error: Numeric operand expected" << std::endl;
     }
     return false;
@@ -41,6 +40,7 @@ std::vector<std::string> SplitString(std::string& str, char delimiter = ' ') {
 
     return tokens;
 }
+
 
 // Обрезка лишних символов по краям строки 
 bool TrimString(std::string& str) {
@@ -93,6 +93,8 @@ bool ReadNumber(Number& result) {
 // ! условие задачи - неизменная сигнатура
 bool RunCalculatorCycle() {
 
+    const std::vector<std::string> operators_list = { "+", "-", "*", "/", ":", "=", "**" };
+    
     std::string buffer = ":";
     std::vector<std::string> tokens;
     
@@ -165,17 +167,15 @@ bool RunCalculatorCycle() {
                 if (current_operator == "**") value = std::pow(value, current_token_value);
                 current_operator = "undefined";
 
-            } else {
-                // определение оператора:
-                if (current_token == "+" || current_token == "-" || current_token == "/" || current_token == "*" ||
-                    current_token == ":" || current_token == "=" || current_token == "**") 
-                    current_operator = current_token;
-                else {
-                    if (current_operator == "undefined" ) {
-                        std:: cerr << "Error: Unknown token " + current_token; 
-                        return false;
-                    }
+            } else { 
+                
+                if (std::find(operators_list.begin(), operators_list.end(), current_token) == operators_list.end()) {
+                    // оператор не определен 
+                    std:: cerr << "Error: Unknown token " + current_token; 
+                    return false;
                 }
+                // оператор определен
+                current_operator = current_token;
             }
         }
 

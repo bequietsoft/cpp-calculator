@@ -1,5 +1,6 @@
 #include "calculator.h"
 
 int main() {
-    RunCalculatorCycle();
+    if (RunCalculatorCycle()) return 0;
+    return 1;
 }
