@@ -158,8 +158,8 @@ bool RunCalculatorCycle() {
                 // оператор определен и ожидается число:
                 if (!ReadNumber(current_token_value)) return false;
 
-                if (current_operator == "+")  value += current_token_value;
                 if (current_operator == "-")  value -= current_token_value;
+                if (current_operator == "+")  value += current_token_value;
                 if (current_operator == "/")  value /= current_token_value;
                 if (current_operator == "*")  value *= current_token_value;
                 if (current_operator == ":")  value  = current_token_value;
