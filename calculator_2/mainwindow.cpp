@@ -83,7 +83,7 @@ void MainWindow::InputDispatcher() {
     // выполнить операцию
     if (btn == ui->btn_result) Calculate();
 
-    // сброс знасения
+    // сброс значения
     if (btn == ui->btn_reset) {
         current_operation_ = Operation::NO_OPERATION;
         ui->l_formula->setText("");

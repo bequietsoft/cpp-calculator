@@ -32,10 +32,7 @@ public:
     MainWindow(QWidget* parent = nullptr);
     ~MainWindow();
 
-    void SetText(const QString &text); // сохранить результат ввода в input_number_ и l_result
-    void AddText(const QString &suffix); // дописать к input_number_ нужный текст и вызвать SetText
-    bool SetOperation(const QPushButton *btn); // задать операцию
-    void Calculate(); // выполнение операции
+    
 
 private slots:
     void InputDispatcher(); // диспетчер ввода
@@ -49,5 +46,12 @@ private:
     Number active_number_{0}; // текущий операнд
     Operation current_operation_{Operation::NO_OPERATION}; // текущая операция
 
-    double memory_number_; // число в памяти
+    // замечание 2 "использовать Number", выполнено (иных вхождений double нет)
+    Number memory_number_; // число в памяти
+
+    // замечание 1 "перенести методы в private", выполнено
+    void SetText(const QString &text); // сохранить результат ввода в input_number_ и l_result
+    void AddText(const QString &suffix); // дописать к input_number_ нужный текст и вызвать SetText
+    bool SetOperation(const QPushButton *btn); // задать операцию
+    void Calculate(); // выполнение операции
 };
