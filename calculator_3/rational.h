@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <iostream>
 #include <numeric>
 
@@ -67,33 +68,30 @@ public:
 
 
     // бинарные арифметические (+, -, *, /) операторы:
+    // ! исправлено замечание №1 - реализованы через операторы +=, -=, *=, /=
 
     Rational operator+(const Rational& r) const {
-        int m1 = SafeMultiplication_(numerator_, r.denominator_);
-        int m2 = SafeMultiplication_(r.numerator_, denominator_);
-        int numerator = SafeAddition_(m1, m2);
-        int denominator = SafeMultiplication_(denominator_, r.denominator_);
-        return Rational{ numerator, denominator };
+        Rational result = *this;
+        result += r;
+        return result;
     }
 
     Rational operator-(const Rational& r) const {
-        int m1 = SafeMultiplication_(numerator_, r.denominator_);
-        int m2 = SafeMultiplication_(r.numerator_, denominator_);
-        int numerator = SafeAddition_(m1, -m2);
-        int denominator = SafeMultiplication_(denominator_, r.denominator_);
-        return Rational{ numerator, denominator };
+        Rational result = *this;
+        result -= r;
+        return result;
     }
 
     Rational operator*(const Rational& r) const {
-        int numerator = SafeMultiplication_(numerator_, r.numerator_);
-        int denominator = SafeMultiplication_(denominator_, r.denominator_);
-        return Rational{ numerator, denominator };
+        Rational result = *this;
+        result *= r;
+        return result;
     }
 
     Rational operator/(const Rational& r) const {
-        int numerator = SafeMultiplication_(numerator_, r.denominator_);
-        int denominator = SafeMultiplication_(denominator_, r.numerator_);
-        return Rational{ numerator, denominator };
+        Rational result = *this;
+        result /= r;
+        return result;
     }
 
 
@@ -105,7 +103,7 @@ public:
         int m2 = SafeMultiplication_(r.numerator_, denominator_);
         numerator_ = SafeAddition_(m1, m2);
         denominator_ = SafeMultiplication_(denominator_, r.denominator_);
-        Reduction();
+        Reduction(); 
         return *this;
     }
 
@@ -192,21 +190,23 @@ private:
 
 
     // методы защит от переполнения:
+    // ! исправлено замечание №2 - методы SafeAddition_ и SafeMultiplication_
+    // ! реализованы через int64_t (добавлена библиотека <cstdint>)
 
     int SafeAddition_(const int a, const int b) const {
-        int result;
-        if (__builtin_add_overflow(a, b, &result)) {
+        int64_t result = static_cast<int64_t>(a) + static_cast<int64_t>(b);
+        if (result > std::numeric_limits<int>::max() || result < std::numeric_limits<int>::min()) {
             throw std::overflow_error("Addition overflow");
         }
-        return result;
+        return static_cast<int>(result);
     }
 
     int SafeMultiplication_(const int a, const int b) const {
-        int result;
-        if (__builtin_mul_overflow(a, b, &result)) {
+        int64_t result = static_cast<int64_t>(a) * static_cast<int64_t>(b);
+        if (result > std::numeric_limits<int>::max() || result < std::numeric_limits<int>::min()) {
             throw std::overflow_error("Multiplication overflow");
         }
-        return result;
+        return static_cast<int>(result);
     }
 
     int SafeSignChange_(const int a) const {
